@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food & Nutrition Guide by Age</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #2c786c 0%, #004445 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            background-color: #004445;
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            padding: 18px 15px;
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #eaeaea;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #f0f7f7;
+            transition: background-color 0.2s;
+        }
+
+        .age-group {
+            font-weight: 600;
+            color: #004445;
+        }
+
+        .key-nutrients {
+            color: #2c786c;
+            font-weight: 500;
+        }
+
+        .notes {
+            font-style: italic;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eaeaea;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            th, td {
+                padding: 12px 10px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px 0;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Food & Nutrition Guide by Age</h1>
+            <p class="subtitle">A comprehensive guide to nutritional needs and recommended foods for different age groups</p>
+        </header>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Age Group</th>
+                        <th>Nutritional Focus</th>
+                        <th>Recommended Foods</th>
+                        <th>Key Nutrients</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="age-group">Infants (0–6 months)</td>
+                        <td>Growth & immunity</td>
+                        <td>Exclusive breastfeeding or iron-fortified formula</td>
+                        <td class="key-nutrients">Protein, Fat, Vitamin D</td>
+                        <td class="notes">No water or solids; feed every 2–5 hrs</td>
+                    </tr>
+                    <tr>
+                        <td class="age-group">Infants (6–12 months)</td>
+                        <td>Transition to solids</td>
+                        <td>Mashed fruits (banana, apple), pureed vegetables, iron-rich cereals</td>
+                        <td class="key-nutrients">Iron, Zinc, DHA, Calcium</td>
+                        <td class="notes">Continue breastfeeding; avoid salt, sugar, and honey</td>
+                    </tr>
+                    <tr>
+                        <td class="age-group">Children (2–12 years)</td>
+                        <td>Bone & muscle development</td>
+                        <td>Whole grains, milk, eggs, fish, pulses, vegetables, fruits</td>
+                        <td class="key-nutrients">Calcium, Vitamin D, Iron, Protein</td>
+                        <td class="notes">4–5 servings of fruits/vegetables daily</td>
+                    </tr>
+                    <tr>
+                        <td class="age-group">Adolescents (13–19 years)</td>
+                        <td>Growth spurt, hormones</td>
+                        <td>Lean meats, dairy, nuts, leafy greens, fruits</td>
+                        <td class="key-nutrients">Protein, Calcium, Iron, Zinc</td>
+                        <td class="notes">Avoid junk food, stay hydrated</td>
+                    </tr>
+                    <tr>
+                        <td class="age-group">Adults (20–39 years)</td>
+                        <td>Energy, maintenance</td>
+                        <td>Balanced diet: grains, protein, veggies, fruits, healthy fats</td>
+                        <td class="key-nutrients">Protein, Fiber, B-vitamins, Iron</td>
+                        <td class="notes">Include regular exercise and water intake</td>
+                    </tr>
+                    <tr>
+                        <td class="age-group">Middle Age (40–59 years)</td>
+                        <td>Prevent lifestyle diseases</td>
+                        <td>Whole grains, lean proteins, low-fat dairy, fiber-rich foods</td>
+                        <td class="key-nutrients">Fiber, Omega-3, Calcium, Antioxidants</td>
+                        <td class="notes">Limit sugar, salt, and saturated fat</td>
+                    </tr>
+                    <tr>
+                        <td class="age-group">Older Adults (60+ years)</td>
+                        <td>Maintaining strength & immunity</td>
+                        <td>Soft fruits, cooked vegetables, soups, whole grains</td>
+                        <td class="key-nutrients">Calcium, Vitamin D, B12, Fiber</td>
+                        <td class="notes">Smaller, frequent meals, stay hydrated</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>Nutritional guidelines may vary based on individual health conditions. Consult a healthcare provider for personalized advice.</p>
+        </footer>
+    </div>
+</body>
+</html>

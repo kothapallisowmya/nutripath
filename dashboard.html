@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPath - Your Nutrition Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .brand-section {
+            flex: 1;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-icon {
+            font-size: 36px;
+            margin-right: 15px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .brand-tagline {
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .features {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .features i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .form-section {
+            flex: 1;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-container {
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
+        
+        .form-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .toggle-buttons {
+            display: flex;
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 25px;
+        }
+        
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .toggle-btn.active {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            color: #4facfe;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 42px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .remember {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .forgot-password {
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .auth-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .auth-btn:active {
+            transform: translateY(0);
+        }
+        
+        .auth-btn i {
+            margin-right: 10px;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            color: #999;
+        }
+        
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #eee;
+            z-index: 1;
+        }
+        
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            background: #f9f9f9;
+            transform: translateY(-2px);
+        }
+        
+        .demo-info {
+            background: #f0f8ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+        }
+        
+        .demo-info strong {
+            color: #4facfe;
+        }
+        
+        .form-page {
+            display: none;
+        }
+        
+        .form-page.active {
+            display: block;
+        }
+        
+        .password-strength {
+            height: 5px;
+            background: #eee;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 5px;
+        }
+        
+        .password-strength-text {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #666;
+        }
+        
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .terms input {
+            width: auto;
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .terms label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .terms a {
+            color: #4facfe;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .brand-section, .form-section {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="brand-section">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="logo-text">NutriPath</div>
+            </div>
+            <p class="brand-tagline">Your AI-powered nutrition companion for sustainable, healthy eating habits.</p>
+            <ul class="features">
+                <li><i class="fas fa-camera"></i> AI-powered food recognition</li>
+                <li><i class="fas fa-chart-line"></i> Personalized nutrition insights</li>
+                <li><i class="fas fa-utensil-spoon"></i> Smart meal planning</li>
+                <li><i class="fas fa-heartbeat"></i> Health progress tracking</li>
+                <li><i class="fas fa-users"></i> Community support</li>
+                <li><i class="fas fa-mobile-alt"></i> Wearable integration</li>
+            </ul>
+        </div>
+        
+        <div class="form-section">
+            <div class="toggle-buttons">
+                <button class="toggle-btn active" id="signin-toggle">Sign In</button>
+                <button class="toggle-btn" id="register-toggle">Register</button>
+            </div>
+            
+            <!-- Sign In Form -->
+            <div class="form-page active" id="signin-page">
+                <h1 class="form-title">Welcome Back</h1>
+                <p class="form-subtitle">Sign in to continue your nutrition journey</p>
+                
+                <form id="signin-form">
+                    <div class="form-group">
+                        <label for="signin-email">Email Address</label>
+                        <input type="email" id="signin-email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signin-password">Password</label>
+                        <input type="password" id="signin-password" placeholder="Enter your password" required>
+                        <span class="password-toggle" id="signin-password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    
+                    <div class="options">
+                        <div class="remember">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn" id="signin-button">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+                
+                
+               
+            </div>
+            
+            <!-- Register Form -->
+            <div class="form-page" id="register-page">
+                <h1 class="form-title">Join NutriPath</h1>
+                <p class="form-subtitle">Create your account to start your nutrition journey</p>
+                
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <input type="email" id="register-email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" placeholder="Create a password" required>
+                        <span class="password-toggle" id="register-password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="password-strength-bar"></div>
+                        </div>
+                        <div class="password-strength-text" id="password-strength-text">Password strength</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" placeholder="Confirm your password" required>
+                        <span class="password-toggle" id="register-confirm-password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    
+                    <div class="terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn" id="register-button">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+                
+               
+                
+               
+
+    <script>
+        // Toggle between Sign In and Register forms
+        document.getElementById('signin-toggle').addEventListener('click', function() {
+            document.getElementById('signin-toggle').classList.add('active');
+            document.getElementById('register-toggle').classList.remove('active');
+            document.getElementById('signin-page').classList.add('active');
+            document.getElementById('register-page').classList.remove('active');
+        });
+        
+        document.getElementById('register-toggle').addEventListener('click', function() {
+            document.getElementById('register-toggle').classList.add('active');
+            document.getElementById('signin-toggle').classList.remove('active');
+            document.getElementById('register-page').classList.add('active');
+            document.getElementById('signin-page').classList.remove('active');
+        });
+        
+        // Password toggle functionality
+        function setupPasswordToggle(passwordId, toggleId) {
+            const passwordInput = document.getElementById(passwordId);
+            const toggleIcon = document.getElementById(toggleId);
+            
+            toggleIcon.addEventListener('click', function() {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    toggleIcon.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                } else {
+                    passwordInput.type = 'password';
+                    toggleIcon.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            });
+        }
+        
+        setupPasswordToggle('signin-password', 'signin-password-toggle');
+        setupPasswordToggle('register-password', 'register-password-toggle');
+        setupPasswordToggle('register-confirm-password', 'register-confirm-password-toggle');
+        
+        // Password strength indicator
+        document.getElementById('register-password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('password-strength-bar');
+            const strengthText = document.getElementById('password-strength-text');
+            
+            let strength = 0;
+            let text = 'Password strength';
+            let color = '#ff4757';
+            
+            // Check password length
+            if (password.length >= 8) strength += 25;
+            
+            // Check for lowercase letters
+            if (/[a-z]/.test(password)) strength += 25;
+            
+            // Check for uppercase letters
+            if (/[A-Z]/.test(password)) strength += 25;
+            
+            // Check for numbers and special characters
+            if (/[0-9]/.test(password) || /[^A-Za-z0-9]/.test(password)) strength += 25;
+            
+            // Update strength bar and text
+            strengthBar.style.width = strength + '%';
+            
+            if (strength <= 25) {
+                color = '#ff4757';
+                text = 'Weak password';
+            } else if (strength <= 50) {
+                color = '#ffa502';
+                text = 'Fair password';
+            } else if (strength <= 75) {
+                color = '#2ed573';
+                text = 'Good password';
+            } else {
+                color = '#2ed573';
+                text = 'Strong password';
+            }
+            
+            strengthBar.style.background = color;
+            strengthText.textContent = text;
+            strengthText.style.color = color;
+        });
+        
+        // Sign In form submission
+        document.getElementById('signin-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('signin-email').value;
+            const password = document.getElementById('signin-password').value;
+            const button = document.getElementById('signin-button');
+            const originalText = button.innerHTML;
+            
+            // Show loading state
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Demo validation
+                if (email === 'demo@nutripath.com' && password === 'demo123') {
+                    // Success
+                    button.innerHTML = '<i class="fas fa-check"></i> Success!';
+                    button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+                    
+                    // Redirect to dashboard after success
+                    setTimeout(() => {
+                        alert('Successfully signed in! Welcome to NutriPath.');
+                        // In a real app, you would redirect to the dashboard
+                        // window.location.href = '/dashboard.html';
+                    }, 1000);
+                } else {
+                    // Error
+                    button.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Invalid Credentials';
+                    button.style.background = 'linear-gradient(135deg, #ff5e7d 0%, #ff9500 100%)';
+                    
+                    // Reset button after 2 seconds
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.disabled = false;
+                        button.style.background = 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)';
+                    }, 2000);
+                }
+            }, 1500);
+        });
+        
+        // Register form submission
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const terms = document.getElementById('terms').checked;
+            const button = document.getElementById('register-button');
+            const originalText = button.innerHTML;
+            
+            // Validate form
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (!terms) {
+                alert('Please agree to the Terms of Service and Privacy Policy');
+                return;
+            }
+            
+            // Show loading state
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Success
+                button.innerHTML = '<i class="fas fa-check"></i> Account Created!';
+                button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+                
+                // Show success message and redirect
+                setTimeout(() => {
+                    alert(`Welcome to NutriPath, ${name}! Your account has been created successfully.`);
+                    // In a real app, you would redirect to the onboarding or dashboard
+                    // window.location.href = '/onboarding.html';
+                    
+                    // Reset form and switch to sign in
+                    document.getElementById('register-form').reset();
+                    document.getElementById('password-strength-bar').style.width = '0%';
+                    document.getElementById('password-strength-text').textContent = 'Password strength';
+                    document.getElementById('password-strength-text').style.color = '#666';
+                    
+                    // Switch to sign in form
+                    document.getElementById('signin-toggle').click();
+                    
+                    // Reset button
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    button.style.background = 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)';
+                }, 1000);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPath - Your Nutrition Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Login Page Styles */
+        .auth-container {
+            display: flex;
+        }
+        
+        .brand-section {
+            flex: 1;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-icon {
+            font-size: 36px;
+            margin-right: 15px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .brand-tagline {
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .features {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .features i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .form-section {
+            flex: 1;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-container {
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
+        
+        .form-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .toggle-buttons {
+            display: flex;
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 25px;
+        }
+        
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .toggle-btn.active {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            color: #4facfe;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 42px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .remember {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .forgot-password {
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .auth-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .auth-btn:active {
+            transform: translateY(0);
+        }
+        
+        .auth-btn i {
+            margin-right: 10px;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            color: #999;
+        }
+        
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #eee;
+            z-index: 1;
+        }
+        
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            background: #f9f9f9;
+            transform: translateY(-2px);
+        }
+        
+        .demo-info {
+            background: #f0f8ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+        }
+        
+        .demo-info strong {
+            color: #4facfe;
+        }
+        
+        .form-page {
+            display: none;
+        }
+        
+        .form-page.active {
+            display: block;
+        }
+        
+        .password-strength {
+            height: 5px;
+            background: #eee;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 5px;
+        }
+        
+        .password-strength-text {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #666;
+        }
+        
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .terms input {
+            width: auto;
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .terms label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .terms a {
+            color: #4facfe;
+            text-decoration: none;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard-container {
+            display: none;
+        }
+        
+        /* CSS Variables */
+        :root {
+            --primary: #5FFFC4;
+            --primary-dark: #4CD8A3;
+            --secondary: #8B5CF6;
+            --accent: #F59E0B;
+            --dark: #1E293B;
+            --light: #F8FAFC;
+            --gray: #64748B;
+            --white: #FFFFFF;
+            --shadow: 0 10px 25px rgba(0,0,0,0.05);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #7C3AED;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .navbar.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Scanner Section */
+        .scanner-section {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, rgba(95, 255, 196, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+        }
+
+        .scanner-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .scanner-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .scanner-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .scanner-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .scanner-box {
+            width: 100%;
+            max-width: 500px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .scanner-header {
+            padding: 20px;
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .scanner-body {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .scanner-preview {
+            width: 100%;
+            height: 300px;
+            background: var(--light);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scanner-preview img, .scanner-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .scanner-preview.active img, .scanner-preview.active video {
+            display: block;
+        }
+
+        .scanner-placeholder {
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .scanner-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .scanner-actions {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .scanner-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .scanner-btn-primary {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .scanner-btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .scanner-btn-secondary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .scanner-btn-secondary:hover {
+            background: #7C3AED;
+        }
+
+        .scanner-btn-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--primary);
+        }
+
+        .scanner-btn-outline:hover {
+            background: var(--primary);
+        }
+
+        .scanner-controls {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .scanner-controls button {
+            flex: 1;
+        }
+
+        /* Analysis Section */
+        .analysis-section {
+            background: var(--white);
+            padding: 80px 0;
+        }
+
+        .analysis-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .analysis-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .analysis-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .analysis-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .analysis-tabs {
+            display: flex;
+            background: var(--light);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .analysis-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .analysis-tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .analysis-tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .analysis-tab-content.active {
+            display: block;
+        }
+
+        .food-identification {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .food-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .food-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .food-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .food-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .food-item {
+            background: rgba(95, 255, 196, 0.2);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .calorie-estimate {
+            background: rgba(139, 92, 246, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .calorie-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .calorie-label {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .nutrition-breakdown {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .nutrient-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .nutrient-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .nutrient-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .nutrition-chart {
+            height: 300px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: var(--primary);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .health-insights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .insight-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .insight-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+
+        .insight-content h4 {
+            margin-bottom: 5px;
+        }
+
+        .insight-content p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-description {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .scanner-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .food-identification {
+                grid-template-columns: 1fr;
+            }
+
+            .nutrition-breakdown {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .health-insights {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .scanner-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .scanner-actions {
+                flex-direction: column;
+            }
+
+            .nutrition-breakdown {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-container {
+                flex-direction: column;
+            }
+            
+            .brand-section, .form-section {
+                padding: 30px 25px;
+            }
+        }
+
+        /* Hidden file input */
+        #image-upload {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="container auth-container" id="auth-container">
+        <div class="brand-section">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="logo-text">NutriPath</div>
+            </div>
+            <p class="brand-tagline">Your AI-powered nutrition companion for sustainable, healthy eating habits.</p>
+            <ul class="features">
+                <li><i class="fas fa-camera"></i> AI-powered food recognition</li>
+                <li><i class="fas fa-chart-line"></i> Personalized nutrition insights</li>
+                <li><i class="fas fa-utensil-spoon"></i> Smart meal planning</li>
+                <li><i class="fas fa-heartbeat"></i> Health progress tracking</li>
+                <li><i class="fas fa-users"></i> Community support</li>
+                <li><i class="fas fa-mobile-alt"></i> Wearable integration</li>
+            </ul>
+        </div>
+        
+        <div class="form-section">
+            <div class="toggle-buttons">
+                <button class="toggle-btn active" id="signin-toggle">Sign In</button>
+                <button class="toggle-btn" id="register-toggle">Register</button>
+            </div>
+            
+            <!-- Sign In Form -->
+            <div class="form-page active" id="signin-page">
+                <h1 class="form-title">Welcome Back</h1>
+                <p class="form-subtitle">Sign in to continue your nutrition journey</p>
+                
+                <form id="signin-form">
+                    <div class="form-group">
+                        <label for="signin-email">Email Address</label>
+                        <input type="email" id="signin-email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signin-password">Password</label>
+                        <input type="password" id="signin-password" placeholder="Enter your password" required>
+                        <span class="password-toggle" id="signin-password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    
+                    <div class="options">
+                        <div class="remember">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn" id="signin-button">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+                
+                <div class="demo-info">
+                    <strong>Demo Credentials:</strong> demo@nutripath.com / demo123
+                </div>
+            </div>
+            
+            <!-- Register Form -->
+            <div class="form-page" id="register-page">
+                <h1 class="form-title">Join NutriPath</h1>
+                <p class="form-subtitle">Create your account to start your nutrition journey</p>
+                
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <input type="email" id="register-email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" placeholder="Create a password" required>
+                        <span class="password-toggle" id="register-password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="password-strength-bar"></div>
+                        </div>
+                        <div class="password-strength-text" id="password-strength-text">Password strength</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" placeholder="Confirm your password" required>
+                        <span class="password-toggle" id="register-confirm-password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    
+                    <div class="terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn" id="register-button">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dashboard Page -->
+    <div class="dashboard-container" id="dashboard-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container nav-container">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    NutriPath
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#" class="nav-link active">Dashboard</a>
+                    <a href="#" class="nav-link">Scan Meal</a>
+                    <a href="#" class="nav-link">Nutrition</a>
+                    <a href="#" class="nav-link">Progress</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <a href="#" class="btn btn-outline" id="logout-btn">Logout</a>
+                </div>
+                
+                <button class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Scanner Section -->
+        <section class="scanner-section">
+            <div class="container">
+                <div class="scanner-container">
+                    <div class="scanner-content">
+                        <h1>Meal Scanner</h1>
+                        <p>Simply take a photo of your meal and let our advanced AI analyze its nutritional content. Get instant insights into calories, macronutrients, and ingredients.</p>
+                        <div class="scanner-features">
+                            <div class="feature">
+                                <i class="fas fa-bolt"></i>
+                                <span>Instant analysis with 95% accuracy</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-chart-pie"></i>
+                                <span>Detailed nutritional breakdown</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-utensils"></i>
+                                <span>Ingredient identification</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scanner-visual">
+                        <div class="scanner-box">
+                            <div class="scanner-header">
+                                <h3>Scan Your Meal</h3>
+                            </div>
+                            <div class="scanner-body">
+                                <div class="scanner-preview" id="scanner-preview">
+                                    <div class="scanner-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Your meal will appear here</p>
+                                    </div>
+                                    <img id="preview-image" src="" alt="Meal preview">
+                                    <video id="preview-video" autoplay playsinline></video>
+                                </div>
+                                
+                                <div class="scanner-actions">
+                                    <button class="scanner-btn scanner-btn-primary" id="camera-btn">
+                                        <i class="fas fa-camera"></i>
+                                        Use Camera
+                                    </button>
+                                    <button class="scanner-btn scanner-btn-secondary" id="upload-btn">
+                                        <i class="fas fa-upload"></i>
+                                        Upload Image
+                                    </button>
+                                    <input type="file" id="image-upload" accept="image/*">
+                                </div>
+                                
+                                <div class="scanner-controls" id="camera-controls" style="display: none;">
+                                    <button class="scanner-btn scanner-btn-outline" id="capture-btn">
+                                        <i class="fas fa-camera"></i>
+                                        Capture
+                                    </button>
+                                    <button class="scanner-btn scanner-btn-outline" id="cancel-camera-btn">
+                                        <i class="fas fa-times"></i>
+                                        Cancel
+                                    </button>
+                                </div>
+                                
+                                <button class="scanner-btn scanner-btn-primary" id="analyze-btn" style="display: none;">
+                                    <i class="fas fa-search"></i>
+                                    Analyze Meal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section class="analysis-section" id="analysis-section" style="display: none;">
+            <div class="container">
+                <div class="analysis-container">
+                    <div class="analysis-header">
+                        <h2 class="analysis-title">Meal Analysis Results</h2>
+                        <p class="section-subtitle">Complete nutritional breakdown of your meal</p>
+                    </div>
+                    
+                    <div class="analysis-content">
+                        <div class="analysis-tabs">
+                            <div class="analysis-tab active" data-tab="identification">Food Identification</div>
+                            <div class="analysis-tab" data-tab="nutrition">Nutritional Breakdown</div>
+                            <div class="analysis-tab" data-tab="insights">Health Insights</div>
+                        </div>
+                        
+                        <div class="analysis-tab-content active" id="identification-tab">
+                            <div class="food-identification">
+                                <div class="food-image">
+                                    <img id="analyzed-image" src="" alt="Analyzed meal">
+                                </div>
+                                <div class="food-details">
+                                    <h3>Identified Foods</h3>
+                                    <div class="food-items">
+                                        <div class="food-item">Grilled Chicken</div>
+                                        <div class="food-item">Brown Rice</div>
+                                        <div class="food-item">Broccoli</div>
+                                        <div class="food-item">Carrots</div>
+                                        <div class="food-item">Bell Peppers</div>
+                                    </div>
+                                    
+                                    <div class="calorie-estimate">
+                                        <div class="calorie-value">485 kcal</div>
+                                        <div class="calorie-label">Estimated Calories</div>
+                                    </div>
+                                    
+                                    <p>The analysis shows a balanced combination of protein, complex carbs, and vegetables.</p>
+                                    
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-plus"></i>
+                                        Add to Food Log
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-tab-content" id="nutrition-tab">
+                            <h3>Nutritional Breakdown</h3>
+                            <p>Detailed macronutrient and micronutrient analysis of your meal.</p>
+                            
+                            <div class="nutrition-breakdown">
+                                <div class="nutrient-card">
+                                    <div class="nutrient-value">32g</div>
+                                    <div class="nutrient-label">Protein</div>
+                                </div>
+                                <div class="nutrient-card">
+                                    <div class="nutrient-value">58g</div>
+                                    <div class="nutrient-label">Carbs</div>
+                                </div>
+                                <div class="nutrient-card">
+                                    <div class="nutrient-value">12g</div>
+                                    <div class="nutrient-label">Fat</div>
+                                </div>
+                                <div class="nutrient-card">
+                                    <div class="nutrient-value">8g</div>
+                                    <div class="nutrient-label">Fiber</div>
+                                </div>
+                                <div class="nutrient-card">
+                                    <div class="nutrient-value">4g</div>
+                                    <div class="nutrient-label">Sugar</div>
+                                </div>
+                                <div class="nutrient-card">
+                                    <div class="nutrient-value">650mg</div>
+                                    <div class="nutrient-label">Sodium</div>
+                                </div>
+                            </div>
+                            
+                            <div class="nutrition-chart">
+                                <div class="chart-bar" style="height: 80%;">
+                                    <div class="chart-label">Protein</div>
+                                </div>
+                                <div class="chart-bar" style="height: 60%;">
+                                    <div class="chart-label">Carbs</div>
+                                </div>
+                                <div class="chart-bar" style="height: 30%;">
+                                    <div class="chart-label">Fat</div>
+                                </div>
+                                <div class="chart-bar" style="height: 40%;">
+                                    <div class="chart-label">Fiber</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-tab-content" id="insights-tab">
+                            <h3>Health Insights</h3>
+                            <p>Personalized recommendations based on your meal analysis.</p>
+                            
+                            <div class="health-insights">
+                                <div class="insight-card">
+                                    <div class="insight-icon">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <div class="insight-content">
+                                        <h4>Heart Healthy</h4>
+                                        <p>This meal is low in saturated fat, supporting cardiovascular health.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-card">
+                                    <div class="insight-icon">
+                                        <i class="fas fa-dumbbell"></i>
+                                    </div>
+                                    <div class="insight-content">
+                                        <h4>Muscle Building</h4>
+                                        <p>High protein content supports muscle repair and growth.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-card">
+                                    <div class="insight-icon">
+                                        <i class="fas fa-seedling"></i>
+                                    </div>
+                                    <div class="insight-content">
+                                        <h4>Fiber Rich</h4>
+                                        <p>Good fiber content aids digestion and promotes satiety.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-card">
+                                    <div class="insight-icon">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <div class="insight-content">
+                                        <h4>Sustained Energy</h4>
+                                        <p>Complex carbs provide long-lasting energy without spikes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="recommendations">
+                                <h4>Recommendations</h4>
+                                <ul>
+                                    <li>Consider adding a source of healthy fats like avocado or nuts</li>
+                                    <li>This meal fits well within a balanced diet plan</li>
+                                    <li>Pair with fruit for dessert to increase vitamin intake</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="fas fa-apple-alt"></i>
+                            NutriPath
+                        </div>
+                        <p class="footer-description">Your nutrition companion. Making healthy eating accessible, personalized, and effortless.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links-group">
+                        <h3 class="footer-title">Product</h3>
+                        <div class="footer-links">
+                            <a href="#" class="footer-link">Features</a>
+                            <a href="#" class="footer-link">Pricing</a>
+                            <a href="#" class="footer-link">Download</a>
+                            <a href="#" class="footer-link">API</a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links-group">
+                        <h3 class="footer-title">Company</h3>
+                        <div class="footer-links">
+                            <a href="#" class="footer-link">About</a>
+                            <a href="#" class="footer-link">Blog</a>
+                            <a href="#" class="footer-link">Careers</a>
+                            <a href="#" class="footer-link">Press</a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links-group">
+                        <h3 class="footer-title">Support</h3>
+                        <div class="footer-links">
+                            <a href="#" class="footer-link">Help Center</a>
+                            <a href="#" class="footer-link">Contact</a>
+                            <a href="#" class="footer-link">Privacy</a>
+                            <a href="#" class="footer-link">Terms</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2023 NutriPath. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showAuthPage() {
+            document.getElementById('auth-container').style.display = 'flex';
+            document.getElementById('dashboard-container').style.display = 'none';
+        }
+        
+        function showDashboard() {
+            document.getElementById('auth-container').style.display = 'none';
+            document.getElementById('dashboard-container').style.display = 'block';
+        }
+        
+        // Initially show auth page
+        showAuthPage();
+        
+        // Toggle between Sign In and Register forms
+        document.getElementById('signin-toggle').addEventListener('click', function() {
+            document.getElementById('signin-toggle').classList.add('active');
+            document.getElementById('register-toggle').classList.remove('active');
+            document.getElementById('signin-page').classList.add('active');
+            document.getElementById('register-page').classList.remove('active');
+        });
+        
+        document.getElementById('register-toggle').addEventListener('click', function() {
+            document.getElementById('register-toggle').classList.add('active');
+            document.getElementById('signin-toggle').classList.remove('active');
+            document.getElementById('register-page').classList.add('active');
+            document.getElementById('signin-page').classList.remove('active');
+        });
+        
+        // Password toggle functionality
+        function setupPasswordToggle(passwordId, toggleId) {
+            const passwordInput = document.getElementById(passwordId);
+            const toggleIcon = document.getElementById(toggleId);
+            
+            toggleIcon.addEventListener('click', function() {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    toggleIcon.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                } else {
+                    passwordInput.type = 'password';
+                    toggleIcon.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            });
+        }
+        
+        setupPasswordToggle('signin-password', 'signin-password-toggle');
+        setupPasswordToggle('register-password', 'register-password-toggle');
+        setupPasswordToggle('register-confirm-password', 'register-confirm-password-toggle');
+        
+        // Password strength indicator
+        document.getElementById('register-password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('password-strength-bar');
+            const strengthText = document.getElementById('password-strength-text');
+            
+            let strength = 0;
+            let text = 'Password strength';
+            let color = '#ff4757';
+            
+            // Check password length
+            if (password.length >= 8) strength += 25;
+            
+            // Check for lowercase letters
+            if (/[a-z]/.test(password)) strength += 25;
+            
+            // Check for uppercase letters
+            if (/[A-Z]/.test(password)) strength += 25;
+            
+            // Check for numbers and special characters
+            if (/[0-9]/.test(password) || /[^A-Za-z0-9]/.test(password)) strength += 25;
+            
+            // Update strength bar and text
+            strengthBar.style.width = strength + '%';
+            
+            if (strength <= 25) {
+                color = '#ff4757';
+                text = 'Weak password';
+            } else if (strength <= 50) {
+                color = '#ffa502';
+                text = 'Fair password';
+            } else if (strength <= 75) {
+                color = '#2ed573';
+                text = 'Good password';
+            } else {
+                color = '#2ed573';
+                text = 'Strong password';
+            }
+            
+            strengthBar.style.background = color;
+            strengthText.textContent = text;
+            strengthText.style.color = color;
+        });
+        
+        // Sign In form submission
+        document.getElementById('signin-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('signin-email').value;
+            const password = document.getElementById('signin-password').value;
+            const button = document.getElementById('signin-button');
+            const originalText = button.innerHTML;
+            
+            // Show loading state
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Demo validation
+                if (email === 'demo@nutripath.com' && password === 'demo123') {
+                    // Success
+                    button.innerHTML = '<i class="fas fa-check"></i> Success!';
+                    button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+                    
+                    // Redirect to dashboard after success
+                    setTimeout(() => {
+                        showDashboard();
+                    }, 1000);
+                } else {
+                    // Error
+                    button.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Invalid Credentials';
+                    button.style.background = 'linear-gradient(135deg, #ff5e7d 0%, #ff9500 100%)';
+                    
+                    // Reset button after 2 seconds
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.disabled = false;
+                        button.style.background = 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)';
+                    }, 2000);
+                }
+            }, 1500);
+        });
+        
+        // Register form submission
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const terms = document.getElementById('terms').checked;
+            const button = document.getElementById('register-button');
+            const originalText = button.innerHTML;
+            
+            // Validate form
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (!terms) {
+                alert('Please agree to the Terms of Service and Privacy Policy');
+                return;
+            }
+            
+            // Show loading state
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Success
+                button.innerHTML = '<i class="fas fa-check"></i> Account Created!';
+                button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+                
+                // Show success message and redirect
+                setTimeout(() => {
+                    alert(`Welcome to NutriPath, ${name}! Your account has been created successfully.`);
+                    
+                    // Reset form and switch to sign in
+                    document.getElementById('register-form').reset();
+                    document.getElementById('password-strength-bar').style.width = '0%';
+                    document.getElementById('password-strength-text').textContent = 'Password strength';
+                    document.getElementById('password-strength-text').style.color = '#666';
+                    
+                    // Switch to sign in form
+                    document.getElementById('signin-toggle').click();
+                    
+                    // Reset button
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    button.style.background = 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)';
+                }, 1000);
+            }, 2000);
+        });
+        
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAuthPage();
+        });
+        
+        // Dashboard Scanner Functionality
+        // DOM Elements
+        const scannerPreview = document.getElementById('scanner-preview');
+        const previewImage = document.getElementById('preview-image');
+        const previewVideo = document.getElementById('preview-video');
+        const cameraBtn = document.getElementById('camera-btn');
+        const uploadBtn = document.getElementById('upload-btn');
+        const imageUpload = document.getElementById('image-upload');
+        const cameraControls = document.getElementById('camera-controls');
+        const captureBtn = document.getElementById('capture-btn');
+        const cancelCameraBtn = document.getElementById('cancel-camera-btn');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const analysisSection = document.getElementById('analysis-section');
+        const analyzedImage = document.getElementById('analyzed-image');
+        const analysisTabs = document.querySelectorAll('.analysis-tab');
+        const analysisTabContents = document.querySelectorAll('.analysis-tab-content');
+
+        // Camera stream
+        let stream = null;
+
+        // Event Listeners
+        cameraBtn.addEventListener('click', startCamera);
+        uploadBtn.addEventListener('click', () => imageUpload.click());
+        imageUpload.addEventListener('change', handleImageUpload);
+        captureBtn.addEventListener('click', captureImage);
+        cancelCameraBtn.addEventListener('click', stopCamera);
+        analyzeBtn.addEventListener('click', analyzeMeal);
+
+        // Analysis tab switching
+        analysisTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                analysisTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding content
+                analysisTabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabId}-tab`) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Functions
+        function startCamera() {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: true })
+                    .then(function(mediaStream) {
+                        stream = mediaStream;
+                        previewVideo.srcObject = stream;
+                        scannerPreview.classList.add('active');
+                        cameraControls.style.display = 'flex';
+                        analyzeBtn.style.display = 'none';
+                    })
+                    .catch(function(error) {
+                        console.error("Camera error: ", error);
+                        alert("Unable to access camera. Please check permissions.");
+                    });
+            } else {
+                alert("Your browser doesn't support camera access.");
+            }
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            scannerPreview.classList.remove('active');
+            cameraControls.style.display = 'none';
+            analyzeBtn.style.display = 'none';
+        }
+
+        function captureImage() {
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.width = previewVideo.videoWidth;
+            canvas.height = previewVideo.videoHeight;
+            context.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
+            
+            previewImage.src = canvas.toDataURL('image/png');
+            scannerPreview.classList.add('active');
+            analyzeBtn.style.display = 'flex';
+            
+            stopCamera();
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    scannerPreview.classList.add('active');
+                    analyzeBtn.style.display = 'flex';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function analyzeMeal() {
+            // Show loading state
+            analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            analyzeBtn.disabled = true;
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Set the analyzed image
+                analyzedImage.src = previewImage.src;
+                
+                // Show analysis section
+                analysisSection.style.display = 'block';
+                
+                // Scroll to analysis
+                analysisSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Reset button
+                analyzeBtn.innerHTML = '<i class="fas fa-search"></i> Analyze Meal';
+                analyzeBtn.disabled = false;
+            }, 2000);
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const navActions = document.querySelector('.nav-actions');
+
+        mobileToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            navActions.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
